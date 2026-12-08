@@ -140,3 +140,56 @@ td b{font-size:19px}
 .note{color:var(--mute);font-size:14px;margin:12px 0 0}
 details{margin-top:16px;color:var(--mute);font-size:14px}
 summary{cursor:pointer;min-height:32px}
+
+/* Бір экран: ноутбук пен мониторда бет айналмайды, ұзын нәтиже тек карточканың ішінде айналады */
+@media(min-width:820px){
+  html,body{height:100%;overflow:hidden}
+  body{min-height:0}
+  main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:clamp(16px,5vh,56px);padding-bottom:clamp(16px,5vh,48px)}
+  header{flex:none;margin-bottom:clamp(12px,2.2vh,20px)}
+  .grid{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .card{min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+  .out{contain:none}
+}
+/* Аласа экрандар: бәрін сәл ықшамдаймыз */
+@media(min-width:820px) and (max-height:860px){
+  .card{padding:clamp(16px,2vw,24px)}
+  .f{margin-bottom:10px}
+  label{margin-bottom:4px}
+  input{height:44px;font-size:17px}
+  .sep{margin:14px 0 12px}
+  .chips button{height:40px}
+  .go{height:48px;margin-top:6px}
+  details{margin-top:10px}
+  .big{font-size:clamp(40px,6vh,56px)}
+}
+@media(min-width:820px) and (max-height:720px){
+  main{padding-top:14px;padding-bottom:14px}
+  h1{font-size:26px;margin-bottom:2px}
+  .lead{font-size:14px}
+  .card{padding:16px 20px}
+  .f{margin-bottom:8px}
+  label{font-size:14px;margin-bottom:3px}
+  input{height:40px;font-size:16px}
+  .sep{margin:10px 0 8px}
+  .chips{margin-top:6px}
+  .chips button{height:36px}
+  .chips button b{font-size:14px}.chips button span{font-size:11px}
+  .go{height:44px;font-size:16px}
+  details{margin-top:6px;font-size:13px}
+  summary{min-height:24px}
+  .list li{padding:7px 0}
+  h3{margin-top:14px}
+}
+/* Телефон: экранға сыйса — айналмайды; сыймаса ғана айналады */
+@media(max-width:819px){
+  main{padding-top:16px;padding-bottom:20px}
+  header{margin-bottom:14px}
+  .f{margin-bottom:10px}
+  label{margin-bottom:4px}
+  input{height:46px}
+  .sep{margin:14px 0 12px}
+  .go{height:50px;margin-top:6px}
+  details{margin-top:10px}
+  .tfoot{margin-top:16px}
+}

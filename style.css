@@ -181,15 +181,3 @@ summary{cursor:pointer;min-height:32px}
   .list li{padding:7px 0}
   h3{margin-top:14px}
 }
-/* Телефон: экранға сыйса — айналмайды; сыймаса ғана айналады */
-@media(max-width:819px){
-  main{padding-top:16px;padding-bottom:20px}
-  header{margin-bottom:14px}
-  .f{margin-bottom:10px}
-  label{margin-bottom:4px}
-  input{height:46px}
-  .sep{margin:14px 0 12px}
-  .go{height:50px;margin-top:6px}
-  details{margin-top:10px}
-  .tfoot{margin-top:16px}
-}

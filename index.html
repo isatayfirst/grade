@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Grade Calculator — қорытынды бағаны есептеу</title>
   <meta name="description" content="Аудиториялық, модуль және емтихан баллдары бойынша қорытынды бағаны есептеңіз немесе қалаған бағаға жету үшін қанша балл керек екенін біліңіз." />
-  <meta name="theme-color" content="#0e0e10" />
+  <meta name="theme-color" content="#0f1012" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Grade Calculator" />
   <meta property="og:description" content="Қорытынды бағаны және емтиханнан қанша балл керек екенін есептеу." />
@@ -15,122 +15,64 @@
   <meta property="og:image:height" content="630" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="main_logo.png?v=3" />
-  <link rel="apple-touch-icon" href="main_logo.png?v=3" />
-  <link rel="stylesheet" href="style.css?v=3" />
-  <script src="script.js?v=3" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;600;800&family=Oswald:wght@500;600&family=Unbounded:wght@500;700&family=Lora:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="main_logo.png?v=4" />
+  <link rel="apple-touch-icon" href="main_logo.png?v=4" />
+  <link rel="stylesheet" href="style.css?v=4" />
+  <script>
+    // Сақталған тақырыпты бет көрінбей тұрып қосамыз (жыпылықтамас үшін)
+    try { var s = localStorage.getItem('grade:theme');
+      if (s && s !== 'base') { document.documentElement.dataset.skin = s;
+        if (['peach','coral','ice','aurora'].indexOf(s) > -1) document.documentElement.classList.add('gl'); } } catch (_) {}
+  </script>
+  <script src="grade-core.js?v=4" defer></script>
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <img class="brand-logo" src="main_logo.png?v=3" width="38" height="38" alt="" />
-      <h1 class="brand-name" lang="en">Grade Calculator</h1>
-    </div>
-    <div class="topbar-actions">
-      <details class="formula">
-        <summary class="chip" aria-label="Формула">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8h.01M11 12h1v4h1" /></svg>
-          <span class="chip-text">Формула</span>
-        </summary>
-        <div class="formula-popover">
-          <p class="formula-line">Аудиториялық × 0.4<br />+ (Модуль 1 + Модуль 2) / 2 × 0.2<br />+ Емтихан × 0.4</p>
-          <p class="muted">Ең жоғары баға — 100.</p>
-        </div>
-      </details>
-      <button type="reset" form="calc" class="chip" aria-label="Тазалау">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2m-.5-4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></svg>
-        <span class="chip-text">Тазалау</span>
-      </button>
+<main>
+  <header>
+    <div><h1>Баға калькуляторы</h1>
+    <p class="lead">Білетін баллдарыңды жаз. Әлі белгісізін бос қалдыр.</p></div>
+    <div class="acts">
+      <div class="tbox"><button class="tbtn" type="button" id="tbtn" aria-label="Тақырып" aria-expanded="false" aria-controls="tpop" title="Тақырып">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.6-9-7.6z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
+        <div class="tpop" id="tpop" hidden><p>Тақырып</p><div class="sws" data-sws></div></div></div>
+      <button class="clear" type="button" id="clear">Тазалау</button>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="panel form-panel" aria-labelledby="form-title">
-      <h2 class="panel-title" id="form-title">
-        <span class="icon-tile icon-tile-sm" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h11M19 18h1" /><circle cx="14" cy="6" r="2" /><circle cx="8" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></svg>
-        </span>
-        Баллдар
-      </h2>
-      <p class="panel-hint">Бос өрісті қалдырсаң, қалаған бағаға жету үшін қанша балл керек екенін көрсетеміз.</p>
-      <form id="calc" novalidate>
-        <div class="field">
-          <label for="audi">Аудиториялық</label>
-          <input class="input" type="text" id="audi" name="audi" inputmode="decimal" autocomplete="off" placeholder="0–100" required />
-        </div>
-        <div class="grid">
-          <div class="field">
-            <label for="rk1">Модуль 1</label>
-            <input class="input" type="text" id="rk1" name="rk1" inputmode="decimal" autocomplete="off" placeholder="0–100" />
-          </div>
-          <div class="field">
-            <label for="rk2">Модуль 2</label>
-            <input class="input" type="text" id="rk2" name="rk2" inputmode="decimal" autocomplete="off" placeholder="0–100" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="emtihan">Емтихан</label>
-          <input class="input" type="text" id="emtihan" name="emtihan" inputmode="decimal" autocomplete="off" placeholder="0–100" />
-        </div>
-        <div class="field">
-          <label for="qalau">Қалаған баға</label>
-          <input class="input" type="text" id="qalau" name="qalau" inputmode="decimal" autocomplete="off" placeholder="мысалы, 70" />
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="button button-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" /></svg>
-            Есептеу
-          </button>
-        </div>
-      </form>
+  <div class="grid">
+  <form id="calc" class="card" novalidate>
+    <div class="f"><label for="audi">Аудиториялық</label>
+      <input id="audi" inputmode="decimal" autocomplete="off" placeholder="0–100"><p class="err" id="audi-e"></p></div>
+    <div class="row">
+      <div class="f"><label for="m1">Модуль 1</label>
+        <input id="m1" inputmode="decimal" autocomplete="off" placeholder="0–100"><p class="err" id="m1-e"></p></div>
+      <div class="f"><label for="m2">Модуль 2</label>
+        <input id="m2" inputmode="decimal" autocomplete="off" placeholder="0–100"><p class="err" id="m2-e"></p></div>
+    </div>
+    <div class="f"><label for="exam">Емтихан</label>
+      <input id="exam" inputmode="decimal" autocomplete="off" placeholder="белгісіз болса — бос"><p class="err" id="exam-e"></p></div>
+    <hr class="sep">
+    <div class="f"><label for="target">Қалаған баға</label>
+      <input id="target" inputmode="decimal" autocomplete="off" placeholder="санын жаз немесе төменнен таңда">
+      <div class="chips" role="group" aria-label="Қалаған бағаны таңдау">
+        <button type="button" data-v="95"><b>A</b><span>95</span></button><button type="button" data-v="90"><b>A-</b><span>90</span></button><button type="button" data-v="80"><b>B</b><span>80</span></button><button type="button" data-v="70"><b>C+</b><span>70</span></button><button type="button" data-v="50"><b>D</b><span>50</span></button>
+      </div><p class="err" id="target-e"></p></div>
+    <button class="go" type="submit">Есептеу</button>
+    <details><summary>Қалай есептеледі?</summary>
+      <p>Қорытынды = Аудиториялық × 0.4 + (Модуль 1 + Модуль 2) / 2 × 0.2 + Емтихан × 0.4</p></details>
+  </form>
 
-      <div class="weights">
-        <p class="weights-title">Қорытынды баға қалай құралады</p>
-        <div class="weights-bar" aria-hidden="true">
-          <span class="w-audi"></span><span class="w-modules"></span><span class="w-exam"></span>
-        </div>
-        <ul class="weights-list">
-          <li><i class="dot w-audi" aria-hidden="true"></i>Аудиториялық <b>40%</b></li>
-          <li><i class="dot w-modules" aria-hidden="true"></i>Модульдер (орташасы) <b>20%</b></li>
-          <li><i class="dot w-exam" aria-hidden="true"></i>Емтихан <b>40%</b></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="panel stat stat-current" aria-label="Жинаған балл">
-      <p class="stat-label">Жинаған балл</p>
-      <p class="stat-value" id="current-value">—</p>
-      <div class="bar" aria-hidden="true"><i id="current-bar"></i></div>
-      <p class="stat-note" id="current-note">Баллдарды енгізіңіз</p>
-    </section>
-
-    <section class="panel stat stat-target" aria-label="Қалаған баға">
-      <p class="stat-label">Қалаған баға</p>
-      <p class="stat-value" id="target-value">—</p>
-      <p class="stat-note" id="target-note">Енгізілмеген</p>
-    </section>
-
-    <section class="panel stat stat-need" aria-labelledby="result-title">
-      <h2 id="result-title" class="sr-only">Нәтиже</h2>
-      <div id="result" class="result" role="status" aria-live="polite">
-        <p class="muted">Баллдарды енгізіп, «Есептеу» батырмасын басыңыз.</p>
-      </div>
-    </section>
-
-    <section class="panel chart-panel" aria-labelledby="chart-title">
-      <h2 class="panel-title" id="chart-title">
-        <span class="icon-tile icon-tile-sm" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="4" height="8" rx="1" /><rect x="10" y="8" width="4" height="12" rx="1" /><rect x="16" y="4" width="4" height="16" rx="1" /></svg>
-        </span>
-        <span id="chart-title-text">Баллдың құрамы</span>
-      </h2>
-      <div id="chart" class="chart">
-        <p class="muted">Есептеуден кейін мұнда график шығады.</p>
-      </div>
-    </section>
-  </main>
-
-  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <section class="card out blank" id="out" role="status" aria-live="polite">
+    <div class="empty"><p class="k">Нәтиже осында шығады</p>
+      <ul><li>Бәрін жазсаң — қорытынды баға.</li><li>Емтиханды бос қалдырсаң — емтиханнан қанша керек.</li><li>Модуль мен емтихан бос болса — барлық нұсқалар.</li></ul></div>
+  </section>
+  </div>
+  <footer class="tfoot">
+    <button class="tmob" type="button" id="tmob" aria-expanded="false" aria-controls="tmlist"><span>Тема</span><span class="cur"><i id="tmob-i"></i><span id="tmob-n">Негізгі</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+    <div class="tmlist" id="tmlist" hidden><div class="sws" data-sws></div></div>
+  </footer>
+</main>
 </body>
 </html>

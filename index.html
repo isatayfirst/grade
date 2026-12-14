@@ -74,5 +74,22 @@
     <div class="tmlist" id="tmlist" hidden><div class="sws" data-sws></div></div>
   </footer>
 </main>
+  <script>
+    // GoatCounter: статистика без cookies. Код сайта задаётся здесь, в одном месте.
+    var GC_CODE = 'КОД_САЙТА'; // <- замените на код сайта с goatcounter.com
+    (function () {
+      try {
+        var q = location.search.match(/[?&]skipgc=(\d)/);
+        if (q) q[1] === '1' ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc');
+        if (localStorage.getItem('skipgc')) return; // свои заходы не считаем
+      } catch (e) {}
+      if (!/^[a-z0-9-]+$/i.test(GC_CODE)) return; // код ещё не задан - счётчик не грузим
+      var s = document.createElement('script');
+      s.async = true;
+      s.dataset.goatcounter = 'https://' + GC_CODE + '.goatcounter.com/count';
+      s.src = 'https://gc.zgo.at/count.js';
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
